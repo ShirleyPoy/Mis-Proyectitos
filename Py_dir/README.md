@@ -54,12 +54,4 @@ It is a program for creating a list of goals or notes.
 
 ### Structure
 
-First clear the entire terminal. Then call the `menu()` function. Where the user must choose from several options (`1, 2, 3, . . .`) and exit
-
-(`0`). The option  `1` calls the function `add_item(item_list)`, that prompts the user to enter the number of items to include on a list. Option
-
-`2` calls `del_item(item_list)`, which asks the user which item number to delete. If it exists, it removes that item from the list; entering `0`
-
-returns to the menu. Option `3` calls `view_list(item_list)`, which show the entire list. If the list is empty, it displays a message: "*Nothing
-
-yet.*" in the terminal. Option `0` stops the program and clears the screen again.
+First clear the entire terminal. Then call the `menu()` function. Where the user must choose from several options (`1, 2, 3, . . .`) and exit (`0`). The option `1` calls the function `add_item(item_list)`, that prompts the user to enter the number of items to include on a list. Option `2` calls `del_item(item_list)`, which asks the user which item number to delete. If it exists, it removes that item from the list; entering `0` returns to the menu. Option `3` calls `view_list(item_list)`, which show the entire list. If the list is empty, it displays a message: "*Nothing yet.*" in the terminal. Option `0` stops the program and clears the screen again.
