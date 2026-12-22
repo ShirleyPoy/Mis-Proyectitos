@@ -1,34 +1,34 @@
-# Programa para enlistar.
+# Todo list program.
 
 import os
 
-def clear_screen(): # Limpia la Pantalla
+def clear_screen(): # Clear the Screen
 
-    if os.name == "nt": # Si el Sistema es Windows (NT)
+    if os.name == "nt": # If the OS is Windows (NT)
         os.system("cls")
     else:
         os.system("clear")
 
-def list_of_data(data_list):
+def list_of_item(item_list):
     
     print("")
 
-    for idx, data in enumerate(data_list):
-        print(f"{idx + 1}. {data}")
+    for idx, item in enumerate(item_list):
+        print(f"{idx + 1}. {item}")
 
-def add_data(data_list):
+def add_item(item_list):
 
     clear_screen()
     
     while True:
         try:
             clear_screen()
-            amount = int(input("\nIngresa la cantidad de cosas.\nPresione 0 para salir\n> "))
+            amount = int(input("\nEnter the number of items.\nEnter \"0\" to exit.\n> "))
             if amount > 0:
                 for i in range(amount):
                     clear_screen()
-                    task = input(f"\nDato {i + 1}:\n> ")
-                    data_list.append(task)
+                    item = input(f"\nItem {i + 1}:\n> ")
+                    item_list.append(item)
                 break
             
             elif amount == 0:
@@ -36,97 +36,97 @@ def add_data(data_list):
 
             else:
                 clear_screen()
-                print("\nValor no valido\n")
-                input("Presione Enter.")
+                print("\nInvalid Amount.\n")
+                input("Press Enter.")
 
         except ValueError:
             clear_screen()
-            print("\nCantidad invalida\n")
-            input("Presione Enter.")
+            print("\nInvalid Value\n")
+            input("Press Enter.")
 
-    return data_list
+    return item_list
 
-def del_data(data_list): 
+def del_item(item_list): 
     
     clear_screen()
-    data_list_index = None
+    item_list_index = None
 
-    if data_list != []:
+    if item_list != []:
         while True:
             try:
-                while data_list_index != 0 and data_list != []:
+                while item_list_index != 0 and item_list != []:
 
-                    list_of_data(data_list)
-                    print("0. Salir")
+                    list_of_item(item_list)
+                    print("0. Exit")
 
-                    data_list_index = int(input("Cual quieres eliminar?: "))
+                    item_list_index = int(input("Which item do you want delete?: "))
 
-                    if 1 <= data_list_index <= len(data_list):
-                        del data_list[(data_list_index - 1)]
+                    if 1 <= item_list_index <= len(item_list):
+                        del item_list[(item_list_index - 1)]
                         clear_screen()
-                    elif data_list_index == 0:
+                    elif item_list_index == 0:
                         break
                     else:
                         clear_screen()
-                        print("Valor Erroneo")
+                        print("Wrong Value")
                 break
 
             except ValueError:
                 clear_screen()
-                print("Valor Equivocado")
+                print("Wrong Value")
     
     else:
-        print("\nNo hay nada.\n")
-        input("Presiona Enter.")
+        print("\nNothing yet.\n")
+        input("Press Enter.")
 
-def view_list(data_list):
+def view_list(item_list):
     
     clear_screen()
 
-    if data_list != []:
+    if item_list != []:
 
-        list_of_data(data_list)
+        list_of_item(item_list)
     
     else:
 
-        print("\nNo hay nada.")
+        print("\nNothing yet.")
 
-    input("\nPresiona Enter.")
+    input("\nPress Enter.")
 
-def menu(): # Menú del programa
+def menu(): # Program Menu
     
     option = None
-    data_list = []
+    item_list = []
 
-    print("\nBienvenido al programa!")
+    print("\nWelcome to the Program!")
     
-    while option != "0": # El programa no termina
-                         # Hasta que se marque
-        print("\n1. Almacenar Datos\n"
-              "2. Eliminar Datos\n"
-              "3. Ver Lista\n"
-              "0. Salir\n")
+    while option != "0": # The program don't finish until
+                         # otherwise indicated.
+        print("\n1. Add Items.\n"
+              "2. Delete Items.\n"
+              "3. View List.\n"
+              "0. Exit.\n")
 
-        option = input("Ingresa un número: ")
+        option = input("Enter a Number: ")
 
         if option == "1":
-            add_data(data_list)
+            add_item(item_list)
         elif option == "2":
-            del_data(data_list)
+            del_item(item_list)
         elif option == "3":
-            view_list(data_list)
+            view_list(item_list)
         elif option == "0":
             break
         else:
             clear_screen()
-            print("\nValor invalido.\n")
-            input("Presiona Enter.")
+            print("\nWrong Value.\n")
+            input("Press Enter.")
         
         print("\n")
 
         clear_screen()
 
-# La pantalla se limpia al comenzar y al terminar el programa
+# The screen clears in the begin and the finish of the program.
 if __name__ == "__main__":
 
     clear_screen()
