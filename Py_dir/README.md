@@ -30,17 +30,18 @@ It is a program for creating a list of goals or notes.
 
 #### list_of_data(data_list):
 
-In a `for` loop:
-- `idx`
-- `data`
+- In a `for` loop:
+    
+    - `idx`
+    - `data`
 
 #### add_data(data_list):
 
 - `amount`
 - `task`
 
-In a `for` loop:
-- `i`
+- In a `for` loop:
+    - `i`
 
 #### del_data(data_list):
 
